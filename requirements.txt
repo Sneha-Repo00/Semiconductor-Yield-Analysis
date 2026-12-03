@@ -1,0 +1,5 @@
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+# Only needed for the Jupyter Notebook (notebooks/semiconductor_yield_analysis.ipynb):
+ipykernel>=6.25

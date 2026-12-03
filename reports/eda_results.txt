@@ -1,0 +1,123 @@
+======================================================================
+1. DATASET OVERVIEW
+======================================================================
+Rows: 500   Columns: 10
+Date range: 2025-01-01 to 2025-06-30
+Products: 4   Equipment: 12   Stages: 5   Shifts: 3
+
+Total units     : 381,004
+Good units      : 361,635
+Defective units : 19,369
+Overall yield   : 94.92%
+Overall defects : 5.08%
+
+======================================================================
+2. SUMMARY STATISTICS
+======================================================================
+       total_units  good_units  defective_units
+count       500.00      500.00           500.00
+mean        762.01      723.27            38.74
+std         268.90      255.64            30.12
+min         301.00      275.00             0.00
+25%         529.75      506.50            18.75
+50%         766.00      728.00            32.00
+75%         999.50      947.00            52.00
+max        1199.00     1192.00           219.00
+
+Lot-level yield %:
+  mean   = 94.98
+  median = 95.51
+  min    = 78.14
+  max    = 100.00
+  std    = 3.26
+  (The overall yield above is units-weighted, so it differs slightly from the simple mean of lot yields.)
+
+======================================================================
+3. PRODUCT ANALYSIS
+======================================================================
+                   lots  total_units  ...  yield_pct  defect_pct
+product_id                            ...                       
+Filter_D            106        77731  ...      97.70        2.30
+RF_Module_A         139       103925  ...      96.32        3.68
+RF_Module_B         134       105558  ...      94.60        5.40
+Power_Amplifier_C   121        93790  ...      91.41        8.59
+
+[4 rows x 6 columns]
+
+Yield by process stage (lowest first):
+               lots  total_units  yield_pct  defect_pct
+process_stage                                          
+Lithography     107        77328      93.42        6.58
+Etching         103        85144      94.37        5.63
+Deposition       98        71854      95.28        4.72
+Packaging       103        78263      95.84        4.16
+Testing          89        68415      95.85        4.15
+
+======================================================================
+4. DEFECT ANALYSIS
+======================================================================
+             lots  defective_units  pct_of_defects
+defect_type                                       
+Particle      183             7763           40.08
+Alignment     110             4661           24.06
+Electrical    111             3988           20.59
+Scratch        67             2957           15.27
+
+Lots with defect_type = 'None' (zero defects): 29
+
+Defective units by product and defect type:
+defect_type        Alignment  Electrical  Particle  Scratch
+product_id                                                 
+Filter_D                 383         413       704      288
+Power_Amplifier_C       2262        1390      3092     1316
+RF_Module_A              812         855      1739      416
+RF_Module_B             1204        1330      2228      937
+
+======================================================================
+5. PRODUCTION TREND ANALYSIS (monthly)
+======================================================================
+         lots  total_units  yield_pct
+month                                
+2025-01   101        79088      94.80
+2025-02    71        52783      95.15
+2025-03    77        56372      95.21
+2025-04    88        67377      94.83
+2025-05    92        67964      94.48
+2025-06    71        57420      95.20
+
+======================================================================
+6. EQUIPMENT ANALYSIS
+======================================================================
+              lots  total_units  yield_pct  defect_pct
+equipment_id                                          
+EQ-07           35        27949      92.05        7.95
+EQ-03           34        25937      93.19        6.81
+EQ-04           52        35869      94.19        5.81
+EQ-09           42        32287      94.50        5.50
+EQ-08           27        22393      94.56        5.44
+EQ-01           40        28014      94.88        5.12
+EQ-06           48        38581      95.23        4.77
+EQ-11           43        35326      95.28        4.72
+EQ-12           50        38500      95.79        4.21
+EQ-05           40        30106      95.81        4.19
+EQ-02           50        37457      96.02        3.98
+EQ-10           39        28585      96.54        3.46
+
+Equipment more than 1 percentage point below overall yield (94.92%):
+['EQ-07', 'EQ-03']
+
+Power_Amplifier_C share of units (all equipment): 24.6%
+Power_Amplifier_C share of units on the low-yield machines:
+equipment_id
+EQ-07    13.1
+EQ-03    16.3
+  (If a weak machine ran far more of the hard product, product mix could explain part of its low yield.)
+
+======================================================================
+7. SHIFT ANALYSIS
+======================================================================
+       lots  total_units  share_of_units_pct  yield_pct  defect_pct
+shift                                                              
+A       173       129948               34.11      95.64        4.36
+B       182       139003               36.48      94.77        5.23
+C       145       112053               29.41      94.26        5.74
